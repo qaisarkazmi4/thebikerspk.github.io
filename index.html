@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>The Bikers PK</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#070b14;
+color:white;
+text-align:center;
+}
+
+/* LOADING SCREEN */
+
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+z-index:999;
+animation:fadeout 3s forwards;
+}
+
+@keyframes fadeout{
+0%{opacity:1}
+90%{opacity:1}
+100%{opacity:0;visibility:hidden}
+}
+
+/* HEADER */
+
+header{
+background:black;
+padding:20px;
+font-size:32px;
+letter-spacing:2px;
+}
+
+/* HERO */
+
+.hero{
+height:80vh;
+background:url("https://images.unsplash.com/photo-1558981403-c5f9891dfe6c") center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.hero h1{
+font-size:50px;
+text-shadow:0 0 20px black;
+}
+
+/* BUTTON */
+
+.btn{
+background:#ff0000;
+padding:14px 30px;
+border-radius:8px;
+color:white;
+text-decoration:none;
+margin-top:10px;
+}
+
+/* VIDEOS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+padding:30px;
+}
+
+iframe{
+width:100%;
+height:200px;
+border-radius:10px;
+}
+
+/* MAP */
+
+.map{
+width:90%;
+max-width:800px;
+margin:auto;
+}
+
+/* SUB COUNTER */
+
+.counter{
+font-size:35px;
+color:#ff0000;
+}
+
+/* FOOTER */
+
+footer{
+background:black;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="loader">
+🏍 Starting Engine...
+</div>
+
+<header>
+THE BIKERS PK
+</header>
+
+<section class="hero">
+
+<h1>Ride The Roads of Kashmir</h1>
+
+<a class="btn" href="https://youtube.com/@thebikerspk">
+Subscribe
+</a>
+
+</section>
+
+<section>
+
+<h2>YouTube Subscribers</h2>
+
+<div class="counter" id="subs">Loading...</div>
+
+</section>
+
+<section>
+
+<h2>Latest Ride Videos</h2>
+
+<div class="grid">
+
+<iframe src="https://www.youtube.com/embed?listType=user_uploads&list=thebikerspk"></iframe>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Ride Map</h2>
+
+<iframe class="map"
+src="https://maps.google.com/maps?q=Lasdana%20AJK&t=&z=10&ie=UTF8&iwloc=&output=embed"
+height="400">
+</iframe>
+
+</section>
+
+<section>
+
+<h2>Follow on Instagram</h2>
+
+<a class="btn" href="https://instagram.com">
+Instagram
+</a>
+
+</section>
+
+<footer>
+
+<p>© The Bikers PK — Ride Kashmir 🏔</p>
+
+</footer>
+
+<script>
+
+/* FAKE SUBSCRIBER COUNTER ANIMATION */
+
+let count = 1000
+let target = 2500
+
+let counter = setInterval(()=>{
+count+=10
+document.getElementById("subs").innerText = count + " Subscribers"
+
+if(count>=target){
+clearInterval(counter)
+}
+
+},50)
+
+</script>
+
+</body>
+</html>
